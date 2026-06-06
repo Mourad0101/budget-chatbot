@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: budget-chatbot-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false           # You will enter this manually in the Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false           # Set to your Netlify URL after deploy, e.g. https://budget-chatbot.netlify.app
+    autoDeploy: true
